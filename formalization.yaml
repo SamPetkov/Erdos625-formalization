@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 625: chromatic versus cochromatic number of a random graph"
+  description: >-
+    A Lean 4 formalization of the full-sequence quantitative theorem for
+    G(n,1/2): with probability tending to one, the chromatic number minus the
+    cochromatic number is at least ((log 2)^2/4) log(200/153) times
+    n/(log n)^3. The formal statement uses the finite binomial random-graph
+    measure, natural-valued chromatic and cochromatic numbers, real
+    subtraction, and convergence along all natural n.
+  authors:
+    - name: "Samuil Petkov"
+      github: "SamPetkov"
+  license: "CC-BY-4.0"
+  responsible_maintainers:
+    - name: "Samuil Petkov"
+      github: "SamPetkov"
+
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["05C15", "05C80", "60C05", "03B35"]
+
+sources:
+  - title: "Erdős Problem 625: manuscript and Lean formalization"
+    authors:
+      - "Samuil Petkov"
+    id: "https://github.com/SamPetkov/Erdos/tree/d02c8b6c541f916170fc9d0cd2fef7d727074629/625"
+    type: "original-proof"
+    location: "https://github.com/SamPetkov/Erdos/tree/d02c8b6c541f916170fc9d0cd2fef7d727074629/625"
+    relationship: "other"
+    note: >-
+      This is the manuscript and release source in which the formalized
+      full-sequence quantitative theorem is presented. It has not yet received
+      external peer review or community acceptance.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Some Problems and Results in Cochromatic Theory"
+    authors:
+      - "Paul Erdős"
+      - "John Gimbel"
+    id: "https://doi.org/10.1016/S0167-5060(08)70393-5"
+    type: "article"
+    location: "https://doi.org/10.1016/S0167-5060(08)70393-5"
+    relationship: "background"
+    note: "Original problem context for the chromatic–cochromatic gap."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "The Difference Between the Chromatic and the Cochromatic Number of a Random Graph"
+    authors:
+      - "Annika Heckel"
+    id: "https://doi.org/10.48550/arXiv.2409.17614"
+    type: "article"
+    location: "https://arxiv.org/abs/2409.17614"
+    relationship: "background"
+    note: "Prior asymptotic progress on Erdős Problem 625."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    The compared theorem is exactly Erdos625.erdos625. It proves the explicit
+    uniform coefficient ((log 2)^2/4) log(200/153) and full-sequence
+    convergence in probability. The manuscript's additional nonconstant
+    phase-resolved A_4(delta_n) refinement is not part of this formal theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - "Erdos625.erdos625"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-5 family"]
+      framework: "Codex and Aristotle"
+      tool_setup: >-
+        AI-assisted Lean development with theorem-by-theorem builds, generated
+        source-closure checks, adversarial statement audits, and a clean cloud
+        replay; the human author selected the theorem, controlled scope, and
+        reviewed publication claims.
+      cost:
+        wall_time: "iterative work over several weeks"
+        spend_usd: "subscription-based and not separately tracked"
+        hardware: "local Windows workstation and cloud Lean runner"
+      prompting_notes: >-
+        Prompts requested exact theorem statements, explicit gap tracking,
+        removal of placeholders, source-closure generation, and independent
+        replay of the final standalone file.
+  spend_usd: "subscription-based and not separately tracked"
+  notes: >-
+    The proof was developed interactively with AI assistance and repeatedly
+    audited by the human author. Automation does not establish peer review.
+
+fidelity:
+  divergences: >-
+    The formal theorem matches the manuscript's uniform quantitative result.
+    It omits only the stronger nonconstant phase-resolved refinement, as stated
+    explicitly in the scope field.
+
+review:
+  status: "self-assessed with independent kernel replay; not peer-reviewed"
+  reviewers: []
+  notes: >-
+    The statement, constants, source closure, prohibited-token scan, and axiom
+    boundary were audited. A clean Aristotle workspace compiled the pinned
+    standalone source and preserved the transcript and checksums. No external
+    mathematical referee or community acceptance is claimed.
+
+alignment:
+  namespace: "Erdos625"
+  statements:
+    - source: "Main uniform full-sequence theorem in the manuscript"
+      lean: "Erdos625.erdos625"
+      module: "Erdos625.Section15FinalInstantiation"
+      status: "proved"
+      note: >-
+        The Lean declaration proves convergence of the exact finite-space gap
+        probability to one with coefficient ((log 2)^2/4) log(200/153).
+
+acknowledgements: >-
+  Lean, Mathlib, OpenAI Codex, Aristotle, and the authors of the cited random
+  graph and cochromatic-number literature.

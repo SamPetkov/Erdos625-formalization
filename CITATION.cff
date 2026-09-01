@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  If you use material from this repository, please cite Samuil Petkov using
+  the metadata below and follow the CC BY 4.0 attribution requirements.
+title: "Erdős Problem 625: Lean Formalization"
+authors:
+  - family-names: Petkov
+    given-names: Samuil
+date-released: 2026-08-27
+version: 1.0.0
+url: "https://github.com/SamPetkov/Erdos625-formalization"
+repository-code: "https://github.com/SamPetkov/Erdos625-formalization"
+license: CC-BY-4.0
+abstract: >-
+  A manuscript presenting a proposed positive resolution of Erdős Problem 625,
+  accompanied by a complete Lean 4 formalization and reproducibility checks.
+  The work has not yet received external peer review or community acceptance.
+keywords:
+  - Erdős problems
+  - random graphs
+  - chromatic number
+  - cochromatic number
+  - Lean 4
+  - formalization
