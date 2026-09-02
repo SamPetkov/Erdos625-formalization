@@ -20,7 +20,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.PR"]
-  msc2020: ["05C15", "05C80", "60C05", "03B35"]
+  msc2020: ["05C15", "05C80", "60C05"]
 
 sources:
   - title: "Erdős Problem 625: manuscript and Lean formalization"
@@ -60,10 +60,14 @@ sources:
 
 status:
   scope: >-
-    The compared theorem is exactly Erdos625.erdos625. It proves the explicit
+    The principal compared theorem is Erdos625.erdos625. It proves the explicit
     uniform coefficient ((log 2)^2/4) log(200/153) and full-sequence
-    convergence in probability. The manuscript's additional nonconstant
-    phase-resolved A_4(delta_n) refinement is not part of this formal theorem.
+    convergence in probability. Comparator also treats
+    Erdos625.halfProbability as an auxiliary definition boundary and checks
+    Erdos625.coe_halfProbability, which pins its underlying real value to 1/2.
+    These auxiliary declarations specify the random-graph parameter; they are
+    not additional main results. The manuscript's nonconstant phase-resolved
+    A_4(delta_n) refinement is not part of the formal principal theorem.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
