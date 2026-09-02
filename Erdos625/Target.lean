@@ -24,6 +24,11 @@ theorem halfProbability_mem : (1 : ℝ) / 2 ∈ Set.Icc (0 : ℝ) 1 := by
 noncomputable def halfProbability : unitInterval :=
   ⟨(1 : ℝ) / 2, halfProbability_mem⟩
 
+/-- The packaged edge probability has underlying real value exactly `1/2`. -/
+@[simp] theorem coe_halfProbability :
+    (halfProbability : ℝ) = (1 : ℝ) / 2 := by
+  rfl
+
 @[simp] theorem toNNReal_halfProbability :
     (unitInterval.toNNReal halfProbability : ENNReal) = 1 / 2 := by
   rw [← ENNReal.toReal_eq_toReal_iff' ENNReal.coe_ne_top (by finiteness)]

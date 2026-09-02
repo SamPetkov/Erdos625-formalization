@@ -16,14 +16,15 @@ Generated source metrics:
 
 - local source modules: 480;
 - external Mathlib imports: 86;
-- lines: 89,533;
-- normalized-LF SHA-256: `2799b741f7453eb8b11acea2bfcd4106c0177a5228f244de02b3be7d28c10d8e`.
+- lines: 89,538;
+- normalized-LF SHA-256: `c2a488d59670d67e5515b7d737d41591c7dae1bfd53632cf178eb2130121fc45`.
 
 The top-level theorem is
 `Erdos625.erdos625 : Erdos625.Erdos625Statement`. Its printed axiom closure
 contains only `propext`, `Classical.choice`, and `Quot.sound`.
 Relative to source commit
-`824e4b609466d2e26b216a76ecf103184dac2663`, the current proof differs only
-by factoring the elementary certificate `(1 : ℝ) / 2 ∈ Set.Icc 0 1` into a
-named theorem so that Comparator can audit the `unitInterval` definition
-without depending on tactic-generated proof-term identity.
+`824e4b609466d2e26b216a76ecf103184dac2663`, the current proof factors the
+elementary certificate `(1 : ℝ) / 2 ∈ Set.Icc 0 1` into a named theorem and
+records explicitly that the packaged probability has underlying real value
+`1 / 2`. This gives Comparator a proof-term-independent boundary for the
+`unitInterval` definition without weakening the fixed-probability statement.

@@ -88,13 +88,13 @@ noncomputable def gapConstant : ℝ :=
 noncomputable def gapScale (n : ℕ) : ℝ :=
   gapConstant * (n : ℝ) / (Real.log (n : ℝ))^3
 
-/-- The edge probability lies in the unit interval. -/
-theorem halfProbability_mem : (1 : ℝ) / 2 ∈ Set.Icc (0 : ℝ) 1 := by
+/-- The edge probability `1/2`, as a point of the unit interval. -/
+noncomputable def halfProbability : unitInterval := by
   sorry
 
-/-- The edge probability `1/2`, as a point of the unit interval. -/
-noncomputable def halfProbability : unitInterval :=
-  ⟨(1 : ℝ) / 2, halfProbability_mem⟩
+/-- The packaged edge probability has underlying real value exactly `1/2`. -/
+theorem coe_halfProbability : (halfProbability : ℝ) = (1 : ℝ) / 2 := by
+  sorry
 
 /-- The law `G(n,1/2)` on labelled simple graphs with vertex type `Fin n`. -/
 noncomputable def randomGraphMeasure (n : ℕ) : Measure (LabeledGraph n) :=

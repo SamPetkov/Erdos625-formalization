@@ -2,10 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Erdos625.halfProbability_mem",
+    "Erdos625.coe_halfProbability",
     "Erdos625.erdos625"
   ],
-  "definition_names": [],
+  "definition_names": ["Erdos625.halfProbability"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }

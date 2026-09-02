@@ -1896,7 +1896,7 @@ END SOURCE MODULE: Erdos625.PhaseAsymptotic
 /- ==========================================================================
 BEGIN SOURCE MODULE: Erdos625.Target
 Source: Erdos625/Target.lean
-Normalized SHA-256: efe2465afc6cdd06a3b2a37d2e51ea3af515d4e698a93387ae9a53c990c68f73
+Normalized SHA-256: aeaa820c558fb789e3300a65d381aa2b5418ee3824a6a5bfd28d1a0e60d35cd8
 ========================================================================== -/
 section Erdos625SelfContained_Module_Erdos625_Target
 
@@ -1920,6 +1920,11 @@ theorem halfProbability_mem : (1 : ℝ) / 2 ∈ Set.Icc (0 : ℝ) 1 := by
 /-- The edge probability `1/2`, packaged as a point of the unit interval. -/
 noncomputable def halfProbability : unitInterval :=
   ⟨(1 : ℝ) / 2, halfProbability_mem⟩
+
+/-- The packaged edge probability has underlying real value exactly `1/2`. -/
+@[simp] theorem coe_halfProbability :
+    (halfProbability : ℝ) = (1 : ℝ) / 2 := by
+  rfl
 
 @[simp] theorem toNNReal_halfProbability :
     (unitInterval.toNNReal halfProbability : ENNReal) = 1 / 2 := by

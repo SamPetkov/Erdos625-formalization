@@ -61,9 +61,9 @@ lake env lean -DwarningAsError=true Erdos625SelfContained.lean
 ```
 
 The checked source contains 480 local source modules, 86 external imports,
-and 89,533 lines. Its normalized-LF SHA-256 (the value printed by the
+and 89,538 lines. Its normalized-LF SHA-256 (the value printed by the
 generator on every platform) is
-`2799b741f7453eb8b11acea2bfcd4106c0177a5228f244de02b3be7d28c10d8e`.
+`c2a488d59670d67e5515b7d737d41591c7dae1bfd53632cf178eb2130121fc45`.
 
 The project directory also retains four superseded midpoint-route modules for
 historical comparison:
