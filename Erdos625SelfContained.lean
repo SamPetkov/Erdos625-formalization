@@ -1896,7 +1896,7 @@ END SOURCE MODULE: Erdos625.PhaseAsymptotic
 /- ==========================================================================
 BEGIN SOURCE MODULE: Erdos625.Target
 Source: Erdos625/Target.lean
-Normalized SHA-256: aac599c3ef36a3b25345f1f3f2a5f66b4208db06fb7c009e48599400ea7fe667
+Normalized SHA-256: efe2465afc6cdd06a3b2a37d2e51ea3af515d4e698a93387ae9a53c990c68f73
 ========================================================================== -/
 section Erdos625SelfContained_Module_Erdos625_Target
 
@@ -1912,9 +1912,14 @@ namespace Erdos625
 
 open Filter MeasureTheory
 
+/-- The edge probability lies in the unit interval.  Naming this elementary
+proof keeps the protected challenge declaration byte-for-byte comparable. -/
+theorem halfProbability_mem : (1 : ℝ) / 2 ∈ Set.Icc (0 : ℝ) 1 := by
+  norm_num
+
 /-- The edge probability `1/2`, packaged as a point of the unit interval. -/
 noncomputable def halfProbability : unitInterval :=
-  ⟨(1 : ℝ) / 2, by constructor <;> norm_num⟩
+  ⟨(1 : ℝ) / 2, halfProbability_mem⟩
 
 @[simp] theorem toNNReal_halfProbability :
     (unitInterval.toNNReal halfProbability : ENNReal) = 1 / 2 := by

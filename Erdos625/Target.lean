@@ -15,9 +15,14 @@ namespace Erdos625
 
 open Filter MeasureTheory
 
+/-- The edge probability lies in the unit interval.  Naming this elementary
+proof keeps the protected challenge declaration byte-for-byte comparable. -/
+theorem halfProbability_mem : (1 : ℝ) / 2 ∈ Set.Icc (0 : ℝ) 1 := by
+  norm_num
+
 /-- The edge probability `1/2`, packaged as a point of the unit interval. -/
 noncomputable def halfProbability : unitInterval :=
-  ⟨(1 : ℝ) / 2, by constructor <;> norm_num⟩
+  ⟨(1 : ℝ) / 2, halfProbability_mem⟩
 
 @[simp] theorem toNNReal_halfProbability :
     (unitInterval.toNNReal halfProbability : ENNReal) = 1 / 2 := by

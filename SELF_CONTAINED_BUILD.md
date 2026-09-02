@@ -16,11 +16,14 @@ Generated source metrics:
 
 - local source modules: 480;
 - external Mathlib imports: 86;
-- lines: 89,528;
-- normalized-LF SHA-256: `53060b9563330f20a5f2133ffdf8f56e5a41eae6d0f772487193d9c54133e837`.
+- lines: 89,533;
+- normalized-LF SHA-256: `2799b741f7453eb8b11acea2bfcd4106c0177a5228f244de02b3be7d28c10d8e`.
 
 The top-level theorem is
 `Erdos625.erdos625 : Erdos625.Erdos625Statement`. Its printed axiom closure
 contains only `propext`, `Classical.choice`, and `Quot.sound`.
-The current file is byte-identical to the standalone file at source commit
-`824e4b609466d2e26b216a76ecf103184dac2663`.
+Relative to source commit
+`824e4b609466d2e26b216a76ecf103184dac2663`, the current proof differs only
+by factoring the elementary certificate `(1 : ℝ) / 2 ∈ Set.Icc 0 1` into a
+named theorem so that Comparator can audit the `unitInterval` definition
+without depending on tactic-generated proof-term identity.
