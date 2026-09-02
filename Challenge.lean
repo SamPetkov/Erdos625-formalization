@@ -19,6 +19,8 @@ namespace Erdos625
 
 open Filter MeasureTheory
 
+universe u v
+
 /-- A labelled simple graph on `n` vertices. -/
 abbrev LabeledGraph (n : ℕ) := SimpleGraph (Fin n)
 
@@ -30,7 +32,7 @@ inductive PartKind where
 
 /-- A vertex colouring whose colour classes are each declared to induce either
 an independent set or a clique. -/
-structure CoColoring {V : Type*} (G : SimpleGraph V) (κ : Type*) where
+structure CoColoring {V : Type u} (G : SimpleGraph V) (κ : Type v) where
   color : V → κ
   kind : κ → PartKind
   valid : ∀ c,
@@ -40,7 +42,7 @@ structure CoColoring {V : Type*} (G : SimpleGraph V) (κ : Type*) where
 
 namespace CoColoring
 
-variable {V κ : Type*} {G : SimpleGraph V}
+variable {V : Type u} {κ : Type v} {κ₂ : Type*} {G : SimpleGraph V}
 
 /-- Every proper colouring is a cocolouring with independent colour classes. -/
 def ofColoring (C : G.Coloring κ) : CoColoring G κ where
@@ -52,10 +54,10 @@ def ofColoring (C : G.Coloring κ) : CoColoring G κ where
 end CoColoring
 
 /-- `G` can be partitioned into at most `k` clique-or-independent parts. -/
-def CoColorable {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=
+def CoColorable {V : Type u} (G : SimpleGraph V) (k : ℕ) : Prop :=
   Nonempty (CoColoring G (Fin k))
 
-variable {V : Type*} {G : SimpleGraph V} {k : ℕ}
+variable {V : Type u} {G : SimpleGraph V} {k : ℕ}
 
 theorem coColorable_of_colorable (h : G.Colorable k) : CoColorable G k :=
   ⟨CoColoring.ofColoring h.some⟩
