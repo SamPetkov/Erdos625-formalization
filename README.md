@@ -29,6 +29,18 @@ Palomar statement adapter. `Challenge.lean` is the small Mathlib-only statement
 surface; `Solution.lean` imports the complete proof; `comparator.json` selects
 the theorem checked by Comparator and NanoDa.
 
+<!-- mathematical-illustration -->
+## How many colors can you save by letting friends sit together?
+
+Draw a graph with one vertex per person and an edge between each pair of friends. An ordinary coloring seats only mutual strangers at the same table. A *cocoloring* also allows a table of mutual friends. In the example, A through D all know each other, forcing four tables under the first rule. Under the second, they share one table and the four mutual strangers E through H take another.
+
+Erdős and Gimbel asked whether the saving grows without bound when each friendship is decided by an independent fair coin. The Lean proof here gives a quantitative answer. As $n$ grows through all integers, the probability tends to one that the saving is at least a fixed positive multiple of $n/(\ln n)^3$.
+
+![Four pairs of nonadjacent vertices regroup into a four-vertex clique and four independent vertices, cutting the number of groups from four to two.](docs/intuition/motion.gif)
+
+Both group counts are optimal for this eight-vertex example, which illustrates the two rules on a fixed graph. [Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## Reproduce the modular proof
 
 The project pins Lean and mathlib at version `v4.31.0`. From this directory:
