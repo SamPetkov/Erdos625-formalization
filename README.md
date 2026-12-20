@@ -1,5 +1,7 @@
 # Lean 4 formalization of Erdős Problem 625
 
+[Hexagon 2611.00562v1](https://hexagonmath.org/2611.00562v1) · [Single-column PDF](reading-edition/main.pdf) · [LaTeX source](reading-edition/main.tex)
+
 This repository contains a complete Lean 4 formalization of the explicit
 uniform quantitative consequence below. That consequence resolves Erdős
 Problem 625. The companion manuscript additionally proves the phase-resolved
